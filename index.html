@@ -1,452 +1,509 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClickTick — Modern Click Counter</title>
-    <!-- Emoji Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔢</text></svg>">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    animation: {
-                        'pop': 'pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-                        'shake': 'shake 0.3s ease-in-out',
-                    },
-                    keyframes: {
-                        pop: {
-                            '0%': { transform: 'scale(1)' },
-                            '50%': { transform: 'scale(1.12)' },
-                            '100%': { transform: 'scale(1)' },
-                        },
-                        shake: {
-                            '0%, 100%': { transform: 'translateX(0)' },
-                            '25%': { transform: 'translateX(-4px)' },
-                            '75%': { transform: 'translateX(4px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Hari Natal 🎄</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(180deg, #0a1128 0%, #1a2a5e 50%, #2d4a7a 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== Splash Screen ===== */
+  .splash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #1a2a5e 0%, #0a1128 100%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  .splash.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .splash-emoji {
+    font-size: clamp(4rem, 15vw, 8rem);
+    animation: bounce 1.5s ease infinite;
+    margin-bottom: 20px;
+  }
+  .splash h2 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+  }
+  .splash p {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: #e0e0e0;
+    margin-bottom: 30px;
+    max-width: 400px;
+  }
+  .splash-btn {
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(45deg, #c41e3a, #8b0000);
+    border: 3px solid #ffd700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(255,215,0,0.5);
+    animation: pulseBig 1.5s ease infinite;
+    font-family: inherit;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes pulseBig {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(255,215,0,0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(255,215,0,0.9); }
+  }
+
+  /* ===== Salju Jatuh ===== */
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    user-select: none;
+    cursor: default;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+    text-shadow: 0 0 5px rgba(255,255,255,0.7);
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0.3; }
+  }
+
+  /* ===== Container Utama ===== */
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    margin-bottom: 40px;
+    animation: fadeInDown 1.5s ease;
+  }
+  .header h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    background: linear-gradient(45deg, #ffd700, #ff6b6b, #ffd700);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease infinite;
+    margin-bottom: 10px;
+  }
+  .header p {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: #e0e0e0;
+    font-style: italic;
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Pohon Natal ===== */
+  .tree-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 40px auto;
+    animation: fadeIn 2s ease;
+  }
+  .tree {
+    position: relative;
+    width: 220px;
+    height: 320px;
+  }
+  .star-top {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    color: #ffd700;
+    animation: twinkle 1.5s ease infinite;
+    text-shadow: 0 0 20px #ffd700, 0 0 40px #ffaa00;
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+    50% { transform: translateX(-50%) scale(1.2) rotate(15deg); }
+  }
+  .tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #1e7e34;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+  }
+  .tree-layer:nth-child(2) { top: 0; border-left-width: 55px; border-right-width: 55px; border-bottom-width: 100px; }
+  .tree-layer:nth-child(3) { top: 70px; border-left-width: 75px; border-right-width: 75px; border-bottom-width: 110px; }
+  .tree-layer:nth-child(4) { top: 150px; border-left-width: 95px; border-right-width: 95px; border-bottom-width: 120px; }
+  .trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: #6b4423;
+    border-radius: 4px;
+  }
+  .ornament {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+    animation: glow 2s ease infinite;
+  }
+  .ornament:nth-child(6) { top: 80px; left: 85px; background: #ff3b3b; color: #ff3b3b; }
+  .ornament:nth-child(7) { top: 130px; left: 140px; background: #ffd700; color: #ffd700; animation-delay: 0.3s; }
+  .ornament:nth-child(8) { top: 180px; left: 70px; background: #4fc3f7; color: #4fc3f7; animation-delay: 0.6s; }
+  .ornament:nth-child(9) { top: 220px; left: 150px; background: #ff3b3b; color: #ff3b3b; animation-delay: 0.9s; }
+  .ornament:nth-child(10) { top: 160px; left: 110px; background: #ffd700; color: #ffd700; animation-delay: 1.2s; }
+  @keyframes glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px currentColor; }
+    50% { opacity: 0.6; box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== Kartu Ucapan ===== */
+  .greeting-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    padding: 40px 30px;
+    margin: 40px auto;
+    max-width: 700px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 2.5s ease;
+  }
+  .greeting-card h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #ffd700;
+    margin-bottom: 20px;
+  }
+  .greeting-card p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.8;
+    color: #f0f0f0;
+    margin-bottom: 15px;
+  }
+  .signature {
+    margin-top: 25px;
+    font-style: italic;
+    color: #ffd700;
+    font-size: 1.1rem;
+  }
+
+  /* ===== Tombol Musik Floating ===== */
+  .music-float-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .music-icon-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid #ffd700;
+    background: linear-gradient(45deg, #c41e3a, #8b0000);
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 25px rgba(196,30,58,0.6), 0 0 0 0 rgba(255,215,0,0.7);
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  .music-icon-btn:hover {
+    transform: scale(1.1);
+  }
+  .music-icon-btn.playing {
+    background: linear-gradient(45deg, #2e7d32, #1b5e20);
+    animation: ripple 2s ease infinite, spin 4s linear infinite;
+  }
+  .music-icon-btn.muted {
+    background: linear-gradient(45deg, #555, #333);
+    animation: none;
+  }
+  @keyframes ripple {
+    0% { box-shadow: 0 5px 25px rgba(46,125,50,0.6), 0 0 0 0 rgba(255,215,0,0.7); }
+    70% { box-shadow: 0 5px 25px rgba(46,125,50,0.6), 0 0 0 25px rgba(255,215,0,0); }
+    100% { box-shadow: 0 5px 25px rgba(46,125,50,0.6), 0 0 0 0 rgba(255,215,0,0); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .music-label {
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 2px solid #ffd700;
+    white-space: nowrap;
+    backdrop-filter: blur(5px);
+  }
+  .music-label.on { color: #4caf50; }
+  .music-label.off { color: #ff5252; }
+
+  /* ===== Footer ===== */
+  .footer {
+    margin-top: 50px;
+    padding: 20px;
+    color: #aaa;
+    font-size: 0.9rem;
+  }
+  .footer .emoji-row {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    letter-spacing: 10px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 600px) {
+    .container { padding: 20px 15px; }
+    .greeting-card { padding: 25px 20px; margin: 25px auto; }
+    .tree { transform: scale(0.85); }
+    .music-icon-btn { width: 60px; height: 60px; font-size: 1.7rem; }
+    .music-float-btn { bottom: 15px; right: 15px; }
+  }
+</style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+<body>
 
-    <!-- Top Navigation / Header -->
-    <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 5v14M5 12h14"/>
-                </svg>
-            </div>
-            <span class="font-bold text-lg sm:text-xl tracking-tight">Click<span class="text-indigo-600 dark:text-indigo-400">Tick</span></span>
-        </div>
+<!-- ===== SPLASH SCREEN ===== -->
+<div class="splash" id="splash">
+  <div class="splash-emoji">🎄</div>
+  <h2>Selamat Hari Natal!</h2>
+  <p>Tekan tombol di bawah untuk memasuki website dan menikmati musik Jingle Bells 🎵</p>
+  <button class="splash-btn" id="enterBtn">🎅 Masuk & Nyalakan Musik</button>
+</div>
 
-        <!-- Theme & Persistence Controls -->
-        <div class="flex items-center gap-2 sm:gap-3">
-            <!-- Auto-Save Toggle -->
-            <button id="persistence-toggle" type="button" aria-pressed="true" title="Toggle Local Storage Auto-Save"
-                class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
-                <span id="persistence-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="hidden sm:inline">Auto-Save:</span>
-                <span id="persistence-label" class="font-semibold text-emerald-600 dark:text-emerald-400">ON</span>
-            </button>
+<div class="container">
+  <header class="header">
+    <h1>🎄 Selamat Hari Natal 🎄</h1>
+    <p>Merry Christmas & Happy New Year 2026 ✨</p>
+  </header>
 
-            <!-- Dark Mode Toggle -->
-            <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
-                class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
-                <!-- Sun Icon (shown in dark mode) -->
-                <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-                </svg>
-                <!-- Moon Icon (shown in light mode) -->
-                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                </svg>
-            </button>
-        </div>
-    </header>
+  <div class="tree-container">
+    <div class="tree">
+      <div class="star-top">★</div>
+      <div class="tree-layer"></div>
+      <div class="tree-layer"></div>
+      <div class="tree-layer"></div>
+      <div class="trunk"></div>
+      <div class="ornament"></div>
+      <div class="ornament"></div>
+      <div class="ornament"></div>
+      <div class="ornament"></div>
+      <div class="ornament"></div>
+    </div>
+  </div>
 
-    <!-- Main Counter Container -->
-    <main class="w-full max-w-lg mx-auto px-4 sm:px-6 my-auto py-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-slate-200/60 dark:shadow-black/40 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10 transition-all">
-            
-            <!-- Status / Label -->
-            <div class="flex items-center justify-between mb-6">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Current Count</span>
-                <div class="flex items-center gap-1.5">
-                    <label for="step-select" class="text-xs font-medium text-slate-500 dark:text-slate-400">Step:</label>
-                    <select id="step-select" class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg px-2 py-1 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
-                        <option value="1">1</option>
-                        <option value="5">5</option>
-                        <option value="10">10</option>
-                        <option value="100">100</option>
-                    </select>
-                </div>
-            </div>
+  <div class="greeting-card">
+    <h2>✨ Ucapan Hangat di Hari Natal ✨</h2>
+    <p>Di hari yang penuh sukacita ini, semoga cahaya Natal menerangi hati dan rumah Anda dengan kedamaian, cinta, dan kebahagiaan.</p>
+    <p>Semoga tahun baru mendatang membawa berkah, kesehatan, dan kesuksesan untuk Anda dan keluarga tercinta.</p>
+    <p>🎁 <strong>Selamat Natal & Tahun Baru 2026!</strong> 🎁</p>
+    <div class="signature">— Dengan penuh kasih sayang ❤️</div>
+  </div>
 
-            <!-- Counter Display Box -->
-            <div class="relative bg-slate-50 dark:bg-slate-950/60 rounded-2xl border border-slate-200/70 dark:border-slate-800/80 py-10 sm:py-12 px-4 mb-8 flex flex-col items-center justify-center overflow-hidden">
-                <div id="counter-value" class="font-mono text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight text-slate-900 dark:text-white transition-colors duration-200 select-none">
-                    0
-                </div>
-                <p id="counter-status" class="mt-3 text-xs font-medium text-slate-400 dark:text-slate-500 h-4">
-                    Ready to count
-                </p>
-            </div>
+  <footer class="footer">
+    <div class="emoji-row">🎅🎁🔔❄️🕯️</div>
+    <p>Dibuat dengan ❤️ untuk merayakan kebersamaan</p>
+  </footer>
+</div>
 
-            <!-- Primary Action Buttons -->
-            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-4">
-                <!-- Decrement Button -->
-                <button id="btn-decrement" type="button" aria-label="Decrement count"
-                    class="group relative flex flex-col items-center justify-center py-4 sm:py-5 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 active:scale-95 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 border border-rose-200/80 dark:border-rose-800/60 font-semibold transition-all duration-150 cursor-pointer select-none shadow-sm">
-                    <div class="flex items-center gap-2 text-lg sm:text-xl">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14"/>
-                        </svg>
-                        <span>Decrement</span>
-                    </div>
-                    <span class="mt-1 text-[11px] font-mono opacity-60 hidden sm:inline">Key: - or ↓</span>
-                </button>
+<!-- ===== TOMBOL MUSIK FLOATING ===== -->
+<div class="music-float-btn">
+  <button class="music-icon-btn muted" id="musicBtn" aria-label="Toggle Musik">
+    🔇
+  </button>
+  <div class="music-label off" id="musicLabel">MUSIK OFF</div>
+</div>
 
-                <!-- Increment Button -->
-                <button id="btn-increment" type="button" aria-label="Increment count"
-                    class="group relative flex flex-col items-center justify-center py-4 sm:py-5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold transition-all duration-150 cursor-pointer select-none shadow-lg shadow-indigo-600/25">
-                    <div class="flex items-center gap-2 text-lg sm:text-xl">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 5v14M5 12h14"/>
-                        </svg>
-                        <span>Increment</span>
-                    </div>
-                    <span class="mt-1 text-[11px] font-mono text-indigo-200 hidden sm:inline">Key: + / ↑ / Space</span>
-                </button>
-            </div>
+<script>
+  // ===== Variabel Global =====
+  let audioCtx = null;
+  let isPlaying = false;
+  let timeouts = [];
+  let userStarted = false;
 
-            <!-- Reset Button -->
-            <button id="btn-reset" type="button" aria-label="Reset count to zero"
-                class="w-full py-3.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200/80 active:scale-[0.98] dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium text-sm sm:text-base flex items-center justify-center gap-2 transition-all duration-150 cursor-pointer select-none">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
-                </svg>
-                <span>Reset Counter</span>
-                <span class="text-xs font-mono opacity-50 hidden sm:inline ml-1">(Key: R or Esc)</span>
-            </button>
-        </div>
+  // ===== Animasi Salju =====
+  const snowflakes = ['❄', '❅', '❆', '✻', '✼'];
+  function createSnowflake() {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = (Math.random() * 15 + 10) + 'px';
+    flake.style.opacity = Math.random() * 0.7 + 0.3;
+    const duration = Math.random() * 5 + 5;
+    flake.style.animationDuration = duration + 's';
+    document.body.appendChild(flake);
+    setTimeout(() => flake.remove(), duration * 1000);
+  }
+  setInterval(createSnowflake, 250);
 
-        <!-- Keyboard Shortcuts Helper Card (Desktop) -->
-        <div class="mt-6 hidden sm:flex items-center justify-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-            <span class="flex items-center gap-1.5">
-                <kbd class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] shadow-xs">Space</kbd> / <kbd class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] shadow-xs">↑</kbd> Add
-            </span>
-            <span>•</span>
-            <span class="flex items-center gap-1.5">
-                <kbd class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] shadow-xs">↓</kbd> Subtract
-            </span>
-            <span>•</span>
-            <span class="flex items-center gap-1.5">
-                <kbd class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] shadow-xs">R</kbd> Reset
-            </span>
-        </div>
-    </main>
+  // ===== Not Jingle Bells =====
+  const melody = [
+    [659.25, 1], [659.25, 1], [659.25, 2],
+    [659.25, 1], [659.25, 1], [659.25, 2],
+    [659.25, 1], [783.99, 1], [523.25, 1.5], [587.23, 0.5], [659.25, 4],
+    [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+    [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+    [659.25, 1], [587.23, 1], [587.23, 1], [659.25, 1], [587.23, 2], [783.99, 2],
+  ];
 
-    <!-- Toast Notification Container (Replaces native alert) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  function playNote(freq, startTime, duration) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(0.2, startTime + 0.02);
+    gain.gain.linearRampToValueAtTime(0.15, startTime + duration * 0.7);
+    gain.gain.linearRampToValueAtTime(0, startTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration);
+  }
 
-    <!-- Footer -->
-    <footer class="w-full max-w-4xl mx-auto px-4 py-4 text-center text-xs text-slate-400 dark:text-slate-600">
-        ClickTick Counter • Built with HTML, Tailwind CSS & Vanilla JS
-    </footer>
+  function playMelody() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    
+    const tempo = 0.35;
+    let time = audioCtx.currentTime + 0.1;
+    melody.forEach(([freq, beats]) => {
+      const dur = beats * tempo;
+      playNote(freq, time, dur * 0.95);
+      time += dur;
+    });
+    const totalDuration = melody.reduce((sum, [, b]) => sum + b * tempo, 0);
+    const t = setTimeout(() => {
+      if (isPlaying) playMelody();
+    }, totalDuration * 1000 + 500);
+    timeouts.push(t);
+  }
 
-    <!-- Application Logic -->
-    <script>
-        (function () {
-            'use strict';
+  function stopMelody() {
+    timeouts.forEach(clearTimeout);
+    timeouts = [];
+    if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+    }
+  }
 
-            // Storage Keys
-            const STORAGE_KEYS = {
-                COUNT: 'clicktick_count',
-                PERSIST: 'clicktick_persist_enabled',
-                THEME: 'clicktick_theme',
-                STEP: 'clicktick_step'
-            };
+  // ===== Update UI Tombol =====
+  const btn = document.getElementById('musicBtn');
+  const label = document.getElementById('musicLabel');
 
-            // Application State
-            let state = {
-                count: 0,
-                step: 1,
-                persist: true,
-                theme: 'light'
-            };
+  function updateMusicUI() {
+    if (isPlaying) {
+      btn.classList.add('playing');
+      btn.classList.remove('muted');
+      btn.textContent = '🔊';
+      label.textContent = 'MUSIK ON';
+      label.classList.add('on');
+      label.classList.remove('off');
+    } else {
+      btn.classList.remove('playing');
+      btn.classList.add('muted');
+      btn.textContent = '🔇';
+      label.textContent = 'MUSIK OFF';
+      label.classList.remove('on');
+      label.classList.add('off');
+    }
+  }
 
-            // DOM Elements
-            const elements = {
-                counterValue: document.getElementById('counter-value'),
-                counterStatus: document.getElementById('counter-status'),
-                btnIncrement: document.getElementById('btn-increment'),
-                btnDecrement: document.getElementById('btn-decrement'),
-                btnReset: document.getElementById('btn-reset'),
-                stepSelect: document.getElementById('step-select'),
-                persistenceToggle: document.getElementById('persistence-toggle'),
-                persistenceDot: document.getElementById('persistence-dot'),
-                persistenceLabel: document.getElementById('persistence-label'),
-                themeToggle: document.getElementById('theme-toggle'),
-                sunIcon: document.getElementById('sun-icon'),
-                moonIcon: document.getElementById('moon-icon'),
-                toastContainer: document.getElementById('toast-container')
-            };
+  function startMusic() {
+    isPlaying = true;
+    updateMusicUI();
+    playMelody();
+  }
 
-            /**
-             * Initialize application state from localStorage or system defaults
-             */
-            function init() {
-                try {
-                    // Load Persistence Preference
-                    const savedPersist = localStorage.getItem(STORAGE_KEYS.PERSIST);
-                    if (savedPersist !== null) {
-                        state.persist = savedPersist === 'true';
-                    }
+  function stopMusic() {
+    isPlaying = false;
+    updateMusicUI();
+    stopMelody();
+  }
 
-                    // Load Saved Count if persistence is enabled
-                    if (state.persist) {
-                        const savedCount = localStorage.getItem(STORAGE_KEYS.COUNT);
-                        if (savedCount !== null && !isNaN(parseInt(savedCount, 10))) {
-                            state.count = parseInt(savedCount, 10);
-                        }
-                    }
+  // ===== Splash Screen Handler =====
+  const splash = document.getElementById('splash');
+  const enterBtn = document.getElementById('enterBtn');
 
-                    // Load Step Value
-                    const savedStep = localStorage.getItem(STORAGE_KEYS.STEP);
-                    if (savedStep !== null && !isNaN(parseInt(savedStep, 10))) {
-                        state.step = parseInt(savedStep, 10);
-                        elements.stepSelect.value = state.step.toString();
-                    }
+  enterBtn.addEventListener('click', () => {
+    userStarted = true;
+    splash.classList.add('hidden');
+    // Langsung putar musik otomatis
+    startMusic();
+  });
 
-                    // Load Theme Preference
-                    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
-                    if (savedTheme) {
-                        state.theme = savedTheme;
-                    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                        state.theme = 'dark';
-                    }
-                } catch (error) {
-                    console.warn('LocalStorage access unavailable:', error);
-                }
+  // ===== Tombol On/Off Musik =====
+  btn.addEventListener('click', () => {
+    if (!userStarted) {
+      // Jika user belum masuk, tutup splash dulu
+      userStarted = true;
+      splash.classList.add('hidden');
+    }
+    if (isPlaying) {
+      stopMusic();
+    } else {
+      startMusic();
+    }
+  });
+</script>
 
-                applyTheme(state.theme);
-                updatePersistenceUI();
-                renderCounter(false);
-                bindEvents();
-            }
-
-            /**
-             * Save state to localStorage if enabled
-             */
-            function syncStorage() {
-                try {
-                    localStorage.setItem(STORAGE_KEYS.PERSIST, state.persist.toString());
-                    localStorage.setItem(STORAGE_KEYS.STEP, state.step.toString());
-                    if (state.persist) {
-                        localStorage.setItem(STORAGE_KEYS.COUNT, state.count.toString());
-                    } else {
-                        localStorage.removeItem(STORAGE_KEYS.COUNT);
-                    }
-                } catch (error) {
-                    console.warn('Unable to write to localStorage:', error);
-                }
-            }
-
-            /**
-             * Render the counter value and apply animations & color indicators
-             * @param {boolean} animate - Whether to trigger pop/shake animation
-             * @param {string} actionType - 'increment' | 'decrement' | 'reset'
-             */
-            function renderCounter(animate = true, actionType = '') {
-                elements.counterValue.textContent = state.count.toLocaleString('en-US');
-
-                // Color feedback for positive, negative, or zero values
-                elements.counterValue.classList.remove(
-                    'text-slate-900', 'dark:text-white',
-                    'text-indigo-600', 'dark:text-indigo-400',
-                    'text-rose-600', 'dark:text-rose-400'
-                );
-
-                if (state.count > 0) {
-                    elements.counterValue.classList.add('text-indigo-600', 'dark:text-indigo-400');
-                } else if (state.count < 0) {
-                    elements.counterValue.classList.add('text-rose-600', 'dark:text-rose-400');
-                } else {
-                    elements.counterValue.classList.add('text-slate-900', 'dark:text-white');
-                }
-
-                // Trigger CSS keyframe animation cleanly
-                if (animate) {
-                    elements.counterValue.classList.remove('animate-pop', 'animate-shake');
-                    void elements.counterValue.offsetWidth; // Force reflow
-                    if (actionType === 'reset') {
-                        elements.counterValue.classList.add('animate-shake');
-                    } else {
-                        elements.counterValue.classList.add('animate-pop');
-                    }
-                }
-
-                // Update subtle status text
-                if (actionType === 'increment') {
-                    elements.counterStatus.textContent = `Added +${state.step}`;
-                } else if (actionType === 'decrement') {
-                    elements.counterStatus.textContent = `Subtracted -${state.step}`;
-                } else if (actionType === 'reset') {
-                    elements.counterStatus.textContent = 'Counter reset to 0';
-                } else {
-                    elements.counterStatus.textContent = state.persist ? 'Saved in browser storage' : 'Session mode (not saved)';
-                }
-
-                syncStorage();
-            }
-
-            /**
-             * Counter Actions
-             */
-            function increment() {
-                state.count += state.step;
-                renderCounter(true, 'increment');
-            }
-
-            function decrement() {
-                state.count -= state.step;
-                renderCounter(true, 'decrement');
-            }
-
-            function reset() {
-                if (state.count === 0) {
-                    showToast('Counter is already at 0');
-                    return;
-                }
-                state.count = 0;
-                renderCounter(true, 'reset');
-                showToast('Counter has been reset to 0');
-            }
-
-            /**
-             * Toggle Local Storage Persistence
-             */
-            function togglePersistence() {
-                state.persist = !state.persist;
-                updatePersistenceUI();
-                syncStorage();
-                showToast(state.persist ? 'Auto-Save enabled' : 'Auto-Save disabled (session only)');
-            }
-
-            function updatePersistenceUI() {
-                elements.persistenceToggle.setAttribute('aria-pressed', state.persist.toString());
-                if (state.persist) {
-                    elements.persistenceDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-                    elements.persistenceLabel.textContent = 'ON';
-                    elements.persistenceLabel.className = 'font-semibold text-emerald-600 dark:text-emerald-400';
-                } else {
-                    elements.persistenceDot.className = 'w-2 h-2 rounded-full bg-slate-400';
-                    elements.persistenceLabel.textContent = 'OFF';
-                    elements.persistenceLabel.className = 'font-semibold text-slate-500 dark:text-slate-400';
-                }
-            }
-
-            /**
-             * Theme Management
-             */
-            function applyTheme(theme) {
-                const html = document.documentElement;
-                if (theme === 'dark') {
-                    html.classList.add('dark');
-                    elements.sunIcon.classList.remove('hidden');
-                    elements.moonIcon.classList.add('hidden');
-                } else {
-                    html.classList.remove('dark');
-                    elements.sunIcon.classList.add('hidden');
-                    elements.moonIcon.classList.remove('hidden');
-                }
-                try {
-                    localStorage.setItem(STORAGE_KEYS.THEME, theme);
-                } catch (e) {}
-            }
-
-            function toggleTheme() {
-                state.theme = state.theme === 'light' ? 'dark' : 'light';
-                applyTheme(state.theme);
-            }
-
-            /**
-             * Non-intrusive Toast Notification
-             */
-            function showToast(message) {
-                const toast = document.createElement('div');
-                toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-medium shadow-lg border border-slate-700/50 transition-all duration-300 transform translate-y-2 opacity-0';
-                toast.textContent = message;
-                elements.toastContainer.appendChild(toast);
-
-                // Animate in
-                requestAnimationFrame(() => {
-                    toast.classList.remove('translate-y-2', 'opacity-0');
-                });
-
-                // Remove after 2.2 seconds
-                setTimeout(() => {
-                    toast.classList.add('opacity-0', 'translate-y-2');
-                    setTimeout(() => toast.remove(), 300);
-                }, 2200);
-            }
-
-            /**
-             * Event Listeners (Clicks, Select & Keyboard Shortcuts)
-             */
-            function bindEvents() {
-                elements.btnIncrement.addEventListener('click', increment);
-                elements.btnDecrement.addEventListener('click', decrement);
-                elements.btnReset.addEventListener('click', reset);
-                elements.persistenceToggle.addEventListener('click', togglePersistence);
-                elements.themeToggle.addEventListener('click', toggleTheme);
-
-                elements.stepSelect.addEventListener('change', (e) => {
-                    state.step = parseInt(e.target.value, 10) || 1;
-                    syncStorage();
-                    showToast(`Step interval set to ${state.step}`);
-                });
-
-                // Keyboard Shortcuts
-                document.addEventListener('keydown', (e) => {
-                    // Ignore shortcuts when interacting with select dropdowns or inputs
-                    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-                        return;
-                    }
-
-                    if (e.key === '+' || e.key === '=' || e.key === 'ArrowUp' || e.code === 'Space') {
-                        e.preventDefault();
-                        increment();
-                    } else if (e.key === '-' || e.key === '_' || e.key === 'ArrowDown') {
-                        e.preventDefault();
-                        decrement();
-                    } else if (e.key.toLowerCase() === 'r' || e.key === 'Escape') {
-                        e.preventDefault();
-                        reset();
-                    }
-                });
-            }
-
-            // Start app on DOM ready
-            document.addEventListener('DOMContentLoaded', init);
-        })();
-    </script>
 </body>
 </html>
