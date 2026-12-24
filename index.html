@@ -42,14 +42,8 @@
         }
 
         @keyframes fall {
-            0% {
-                transform: translateY(-10px) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(100vh) rotate(360deg);
-                opacity: 0.3;
-            }
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0.3; }
         }
 
         /* Stars Background */
@@ -105,7 +99,7 @@
         .light-bulb {
             width: 15px;
             height: 20px;
-            border-radius: 50% 50% 50% 50%;
+            border-radius: 50%;
             animation: glow 1.5s infinite alternate;
             position: relative;
             top: 10px;
@@ -187,7 +181,7 @@
             padding: 0 20px;
         }
 
-        /* Ornament Decorations */
+        /* Ornaments */
         .ornaments {
             display: flex;
             gap: 20px;
@@ -201,9 +195,7 @@
             animation: swing 3s infinite ease-in-out;
         }
 
-        .ornament:nth-child(even) {
-            animation-delay: 0.5s;
-        }
+        .ornament:nth-child(even) { animation-delay: 0.5s; }
 
         @keyframes swing {
             0%, 100% { transform: rotate(-5deg); }
@@ -256,7 +248,7 @@
             color: #ddd;
         }
 
-        /* Countdown / Date */
+        /* Date Badge */
         .date-badge {
             background: linear-gradient(135deg, #c0392b, #e74c3c);
             padding: 10px 30px;
@@ -273,46 +265,279 @@
             50% { box-shadow: 0 5px 30px rgba(231, 76, 60, 0.8); }
         }
 
-        /* Music Control */
-        .music-control {
+        /* ============================================ */
+        /* MUSIC CONTROL - VERSI DIPERBAIKI & DIPERJELAS */
+        /* ============================================ */
+        .music-panel {
             position: fixed;
             bottom: 30px;
             right: 30px;
             z-index: 9999;
-            background: linear-gradient(135deg, #c0392b, #27ae60);
-            border: none;
-            width: 60px;
-            height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        /* Label petunjuk di atas tombol */
+        .music-label {
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            animation: labelBounce 2s infinite;
+            position: relative;
+            max-width: 220px;
+            text-align: center;
+        }
+
+        .music-label::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 30px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid rgba(0, 0, 0, 0.85);
+        }
+
+        .music-label .emoji {
+            font-size: 1.1rem;
+            margin-right: 5px;
+        }
+
+        .music-label strong {
+            color: #ffd700;
+        }
+
+        @keyframes labelBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .music-label.hidden {
+            display: none;
+        }
+
+        /* Tombol musik utama */
+        .music-control {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 50%, #27ae60 100%);
+            border: 3px solid #ffd700;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 1.5rem;
+            font-size: 2rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 5px 25px rgba(231, 76, 60, 0.6),
+                        0 0 30px rgba(255, 215, 0, 0.3);
             transition: transform 0.3s, box-shadow 0.3s;
-            animation: musicBtn 2s infinite;
+            position: relative;
+            color: #fff;
         }
 
         .music-control:hover {
             transform: scale(1.1);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 35px rgba(231, 76, 60, 0.8),
+                        0 0 50px rgba(255, 215, 0, 0.5);
         }
 
-        @keyframes musicBtn {
-            0%, 100% { box-shadow: 0 5px 20px rgba(192, 57, 43, 0.4); }
-            50% { box-shadow: 0 5px 30px rgba(39, 174, 96, 0.6); }
+        .music-control:active {
+            transform: scale(0.95);
+        }
+
+        /* Animasi pulse ring */
+        .music-control::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            border: 2px solid #ffd700;
+            animation: pulseRing 2s infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
         }
 
         .music-control.playing {
-            animation: musicBtn 2s infinite, spin 3s linear infinite;
+            animation: spin 4s linear infinite;
+        }
+
+        .music-control.playing::before {
+            border-color: #4ecdc4;
         }
 
         @keyframes spin {
             100% { transform: rotate(360deg); }
         }
 
-        /* Gift Box Animation */
+        /* Status teks di bawah tombol */
+        .music-status {
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .music-status.playing {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-color: #2ecc71;
+        }
+
+        .music-status.paused {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            border-color: #e74c3c;
+        }
+
+        /* ============================================ */
+        /* WELCOME MODAL - PETUNJUK PERTAMA KALI        */
+        /* ============================================ */
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .welcome-modal.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a0a2e 0%, #0d1b3e 100%);
+            border: 2px solid #ffd700;
+            border-radius: 25px;
+            padding: 40px 30px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                        0 0 50px rgba(255, 215, 0, 0.2);
+            position: relative;
+            animation: modalPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: swing 2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        .modal-content h2 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+
+        .modal-content p {
+            color: #e0e0e0;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .modal-content .song-info {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .modal-content .song-info strong {
+            color: #ffd700;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: #fff;
+            box-shadow: 0 5px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-play:hover {
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.6);
+        }
+
+        .btn-silent {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-silent:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Gift Box */
         .gifts {
             display: flex;
             gap: 30px;
@@ -346,6 +571,7 @@
         .footer .hearts {
             color: #e74c3c;
             animation: heartbeat 1s infinite;
+            display: inline-block;
         }
 
         @keyframes heartbeat {
@@ -353,78 +579,65 @@
             50% { transform: scale(1.2); }
         }
 
-        /* Responsive Design */
+        /* Responsive */
         @media (max-width: 768px) {
-            .greeting h1 {
-                font-size: 2.5rem;
-            }
+            .greeting h1 { font-size: 2.5rem; }
+            .greeting h2 { font-size: 1.8rem; }
+            .greeting p { font-size: 1rem; }
+            .christmas-tree { font-size: 80px; }
+            .message-card { padding: 25px; margin: 20px 10px; }
+            .message-card h3 { font-size: 1.5rem; }
+            .message-card p { font-size: 1rem; }
+            .ornament { font-size: 2rem; }
+            .lights .light-bulb { width: 10px; height: 14px; }
 
-            .greeting h2 {
-                font-size: 1.8rem;
-            }
-
-            .greeting p {
-                font-size: 1rem;
-            }
-
-            .christmas-tree {
-                font-size: 80px;
-            }
-
-            .message-card {
-                padding: 25px;
-                margin: 20px 10px;
-            }
-
-            .message-card h3 {
-                font-size: 1.5rem;
-            }
-
-            .message-card p {
-                font-size: 1rem;
-            }
-
-            .ornament {
-                font-size: 2rem;
-            }
-
-            .lights .light-bulb {
-                width: 10px;
-                height: 14px;
+            .music-panel {
+                bottom: 20px;
+                right: 20px;
             }
 
             .music-control {
-                width: 50px;
-                height: 50px;
-                bottom: 20px;
-                right: 20px;
-                font-size: 1.2rem;
+                width: 65px;
+                height: 65px;
+                font-size: 1.6rem;
+            }
+
+            .music-label {
+                font-size: 0.75rem;
+                max-width: 180px;
+                padding: 8px 14px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .modal-content .modal-icon {
+                font-size: 3rem;
             }
         }
 
         @media (max-width: 480px) {
-            .greeting h1 {
-                font-size: 2rem;
+            .greeting h1 { font-size: 2rem; }
+            .greeting h2 { font-size: 1.5rem; }
+            .christmas-tree { font-size: 60px; }
+            .ornaments { gap: 10px; }
+            .gifts { gap: 15px; }
+            .gift { font-size: 2rem; }
+
+            .music-label {
+                font-size: 0.7rem;
+                max-width: 160px;
             }
 
-            .greeting h2 {
-                font-size: 1.5rem;
-            }
-
-            .christmas-tree {
-                font-size: 60px;
-            }
-
-            .ornaments {
-                gap: 10px;
-            }
-
-            .gifts {
-                gap: 15px;
-            }
-
-            .gift {
-                font-size: 2rem;
+            .music-control {
+                width: 60px;
+                height: 60px;
+                font-size: 1.4rem;
             }
         }
 
@@ -443,20 +656,18 @@
         .fade-in:nth-child(6) { animation-delay: 1.7s; }
 
         @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Sparkle Effect */
         .sparkle {
-            position: absolute;
+            position: fixed;
             width: 10px;
             height: 10px;
             background: #ffd700;
             border-radius: 50%;
             animation: sparkle 2s infinite;
+            pointer-events: none;
+            z-index: 9998;
         }
 
         @keyframes sparkle {
@@ -466,6 +677,31 @@
     </style>
 </head>
 <body>
+
+    <!-- Welcome Modal - Petunjuk Pertama Kali -->
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎄</div>
+            <h2>Selamat Datang!</h2>
+            <p>Website ucapan Natal ini dilengkapi dengan <strong>musik bertema Natal</strong> yang akan menemani Anda.</p>
+            <div class="song-info">
+                <strong>🎵 Sekarang Memutar:</strong>
+                Jingle Bells - Christmas Classic<br>
+                <small style="color: #aaa;">(Instrumental Version)</small>
+            </div>
+            <p style="font-size: 0.85rem; color: #bbb;">
+                💡 <strong style="color: #ffd700;">Tips:</strong> Anda dapat mengontrol musik kapan saja melalui tombol di <strong style="color: #4ecdc4;">pojok kanan bawah</strong> layar.
+            </p>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-play" id="btnPlayMusic">
+                    🎵 Putar Musik
+                </button>
+                <button class="modal-btn btn-silent" id="btnSilent">
+                    🔇 Tanpa Musik
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Stars Background -->
     <div class="stars" id="stars"></div>
@@ -479,24 +715,20 @@
     <!-- Main Content -->
     <div class="container">
 
-        <!-- Date Badge -->
         <div class="date-badge fade-in">
             🎄 25 Desember 2026 🎄
         </div>
 
-        <!-- Christmas Tree -->
         <div class="tree-container fade-in">
             <div class="christmas-tree">🎄</div>
         </div>
 
-        <!-- Main Greeting -->
         <div class="greeting fade-in">
             <h1>Selamat Hari Natal!</h1>
             <h2>Merry Christmas 2026</h2>
             <p>Semoga kedamaian, kebahagiaan, dan kasih sayang menyertai Anda dan keluarga di hari yang penuh berkah ini.</p>
         </div>
 
-        <!-- Ornaments -->
         <div class="ornaments fade-in">
             <span class="ornament">🔔</span>
             <span class="ornament">⭐</span>
@@ -507,7 +739,6 @@
             <span class="ornament">☃️</span>
         </div>
 
-        <!-- Message Card -->
         <div class="message-card fade-in">
             <div class="content">
                 <h3>✨ Pesan Natal ✨</h3>
@@ -524,7 +755,6 @@
             </div>
         </div>
 
-        <!-- Gifts -->
         <div class="gifts fade-in">
             <span class="gift">🎁</span>
             <span class="gift">🎀</span>
@@ -532,23 +762,39 @@
             <span class="gift">🍪</span>
         </div>
 
-        <!-- Footer -->
         <div class="footer fade-in">
             <p>Dibuat dengan <span class="hearts">❤️</span> untuk merayakan Natal 2026</p>
             <p style="margin-top: 10px;">🎵 Selamat Natal & Tahun Baru 🎵</p>
         </div>
     </div>
 
-    <!-- Music Control Button -->
-    <button class="music-control" id="musicBtn" title="Play/Pause Music">
-        🎵
-    </button>
+    <!-- ============================================ -->
+    <!-- MUSIC PANEL - DIPERJELAS DENGAN LABEL & STATUS -->
+    <!-- ============================================ -->
+    <div class="music-panel" id="musicPanel">
+        <!-- Label petunjuk yang muncul di atas tombol -->
+        <div class="music-label" id="musicLabel">
+            <span class="emoji">👆</span>
+            <span>Klik tombol untuk <strong id="labelAction">memutar</strong> musik Natal</span>
+        </div>
 
-    <!-- Audio Element - Jingle Bells (Public Domain Christmas Song) -->
+        <!-- Tombol musik utama -->
+        <button class="music-control" id="musicBtn" title="Klik untuk Play/Pause musik Natal">
+            <span id="musicIcon">🎵</span>
+        </button>
+
+        <!-- Status teks -->
+        <div class="music-status paused" id="musicStatus">
+            ⏸️ PAUSED
+        </div>
+    </div>
+
+    <!-- Audio Element - Lagu Natal: Jingle Bells (Public Domain) -->
     <audio id="christmasMusic" loop preload="auto">
-        <!-- Using a free Christmas music source -->
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-        <!-- Fallback: You can replace the src above with any Christmas song URL -->
+        <!-- Lagu Natal: Jingle Bells - Instrumental (Public Domain) -->
+        <source src="https://archive.org/download/TestPressing-78_JingleBells/Gordon_Bing Crosby - Jingle Bells.mp3" type="audio/mpeg">
+        <!-- Fallback: Silent Night instrumental -->
+        <source src="https://archive.org/download/78_silent-night_christmas-carol-orch_gbs-1917_78.flac/Christmas Carol - Silent Night.flac" type="audio/flac">
     </audio>
 
     <script>
@@ -596,50 +842,90 @@
             }
         }
 
-        // Music Control
+        // ============================================
+        // MUSIC CONTROL - LOGIKA DIPERBAIKI
+        // ============================================
         const music = document.getElementById('christmasMusic');
         const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicStatus = document.getElementById('musicStatus');
+        const musicLabel = document.getElementById('musicLabel');
+        const labelAction = document.getElementById('labelAction');
+        const welcomeModal = document.getElementById('welcomeModal');
+        const btnPlayMusic = document.getElementById('btnPlayMusic');
+        const btnSilent = document.getElementById('btnSilent');
+
         let isPlaying = false;
 
-        // Try to autoplay
-        function tryAutoplay() {
-            music.volume = 0.5;
-            const playPromise = music.play();
-
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    isPlaying = true;
-                    musicBtn.classList.add('playing');
-                    musicBtn.textContent = '🎶';
-                }).catch(() => {
-                    // Autoplay blocked - will need user interaction
-                    isPlaying = false;
-                    musicBtn.textContent = '🎵';
-                });
+        // Update tampilan tombol & status
+        function updateMusicUI() {
+            if (isPlaying) {
+                musicBtn.classList.add('playing');
+                musicIcon.textContent = '🎶';
+                musicStatus.textContent = '▶️ PLAYING';
+                musicStatus.className = 'music-status playing';
+                labelAction.textContent = 'menghentikan';
+                musicBtn.title = 'Klik untuk menghentikan musik';
+            } else {
+                musicBtn.classList.remove('playing');
+                musicIcon.textContent = '🎵';
+                musicStatus.textContent = '⏸️ PAUSED';
+                musicStatus.className = 'music-status paused';
+                labelAction.textContent = 'memutar';
+                musicBtn.title = 'Klik untuk memutar musik';
             }
+        }
+
+        // Play music function
+        function playMusic() {
+            music.volume = 0.5;
+            music.play().then(() => {
+                isPlaying = true;
+                updateMusicUI();
+            }).catch(err => {
+                console.log('Autoplay blocked:', err);
+                isPlaying = false;
+                updateMusicUI();
+            });
+        }
+
+        // Pause music function
+        function pauseMusic() {
+            music.pause();
+            isPlaying = false;
+            updateMusicUI();
         }
 
         // Toggle music on button click
         musicBtn.addEventListener('click', () => {
             if (isPlaying) {
-                music.pause();
-                isPlaying = false;
-                musicBtn.classList.remove('playing');
-                musicBtn.textContent = '🎵';
+                pauseMusic();
             } else {
-                music.play();
-                isPlaying = true;
-                musicBtn.classList.add('playing');
-                musicBtn.textContent = '🎶';
+                playMusic();
             }
         });
+
+        // Welcome Modal - Tombol Play
+        btnPlayMusic.addEventListener('click', () => {
+            welcomeModal.classList.add('hidden');
+            playMusic();
+        });
+
+        // Welcome Modal - Tombol Silent
+        btnSilent.addEventListener('click', () => {
+            welcomeModal.classList.add('hidden');
+            // Tidak memutar musik
+            updateMusicUI();
+        });
+
+        // Update UI awal
+        updateMusicUI();
 
         // Initialize
         window.addEventListener('load', () => {
             createStars();
             createSnowflakes();
             createLights();
-            tryAutoplay();
         });
 
         // Recreate lights on resize
@@ -649,17 +935,14 @@
             createLights();
         });
 
-        // Add sparkle effect on mouse move (desktop)
+        // Sparkle effect on mouse move
         document.addEventListener('mousemove', (e) => {
             if (Math.random() > 0.95) {
                 const sparkle = document.createElement('div');
                 sparkle.className = 'sparkle';
                 sparkle.style.left = e.clientX + 'px';
                 sparkle.style.top = e.clientY + 'px';
-                sparkle.style.position = 'fixed';
-                sparkle.style.zIndex = '9998';
                 document.body.appendChild(sparkle);
-
                 setTimeout(() => sparkle.remove(), 2000);
             }
         });
