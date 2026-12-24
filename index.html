@@ -6,7 +6,7 @@
 <title>Selamat Hari Natal 🎄</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  
+
   body {
     font-family: 'Georgia', serif;
     background: linear-gradient(180deg, #0a1128 0%, #1a2a5e 50%, #2d4a7a 100%);
@@ -30,10 +30,7 @@
     padding: 20px;
     transition: opacity 0.8s ease, visibility 0.8s ease;
   }
-  .splash.hidden {
-    opacity: 0;
-    visibility: hidden;
-  }
+  .splash.hidden { opacity: 0; visibility: hidden; }
   .splash-emoji {
     font-size: clamp(4rem, 15vw, 8rem);
     animation: bounce 1.5s ease infinite;
@@ -101,10 +98,7 @@
   }
 
   /* ===== Header ===== */
-  .header {
-    margin-bottom: 40px;
-    animation: fadeInDown 1.5s ease;
-  }
+  .header { margin-bottom: 40px; animation: fadeInDown 1.5s ease; }
   .header h1 {
     font-size: clamp(2rem, 6vw, 4.5rem);
     background: linear-gradient(45deg, #ffd700, #ff6b6b, #ffd700);
@@ -129,73 +123,46 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ===== Pohon Natal ===== */
+  /* ===== Pohon Natal (versi lembut + bintang di depan) ===== */
   .tree-container {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: flex-end;
     margin: 40px auto;
     animation: fadeIn 2s ease;
   }
+  .tree-container::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(76,175,80,0.22) 0%, rgba(76,175,80,0.08) 45%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
   .tree {
     position: relative;
-    width: 220px;
-    height: 320px;
+    width: 250px;
+    height: 340px;
   }
-  .star-top {
-    position: absolute;
-    top: -20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 3rem;
-    color: #ffd700;
-    animation: twinkle 1.5s ease infinite;
-    text-shadow: 0 0 20px #ffd700, 0 0 40px #ffaa00;
+  .tree svg { width: 100%; height: 100%; overflow: visible; }
+  .tree .layer { filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35)); }
+  .tree .star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 24px rgba(255,170,0,0.75));
   }
+  .tree .orn { animation: glow 2s ease-in-out infinite; }
   @keyframes twinkle {
-    0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
-    50% { transform: translateX(-50%) scale(1.2) rotate(15deg); }
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.18) rotate(12deg); }
   }
-  .tree-layer {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: solid transparent;
-    border-right: solid transparent;
-    border-bottom: solid #1e7e34;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
-  }
-  .tree-layer:nth-child(2) { top: 0; border-left-width: 55px; border-right-width: 55px; border-bottom-width: 100px; }
-  .tree-layer:nth-child(3) { top: 70px; border-left-width: 75px; border-right-width: 75px; border-bottom-width: 110px; }
-  .tree-layer:nth-child(4) { top: 150px; border-left-width: 95px; border-right-width: 95px; border-bottom-width: 120px; }
-  .trunk {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40px;
-    height: 40px;
-    background: #6b4423;
-    border-radius: 4px;
-  }
-  .ornament {
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    box-shadow: 0 0 10px currentColor;
-    animation: glow 2s ease infinite;
-  }
-  .ornament:nth-child(6) { top: 80px; left: 85px; background: #ff3b3b; color: #ff3b3b; }
-  .ornament:nth-child(7) { top: 130px; left: 140px; background: #ffd700; color: #ffd700; animation-delay: 0.3s; }
-  .ornament:nth-child(8) { top: 180px; left: 70px; background: #4fc3f7; color: #4fc3f7; animation-delay: 0.6s; }
-  .ornament:nth-child(9) { top: 220px; left: 150px; background: #ff3b3b; color: #ff3b3b; animation-delay: 0.9s; }
-  .ornament:nth-child(10) { top: 160px; left: 110px; background: #ffd700; color: #ffd700; animation-delay: 1.2s; }
   @keyframes glow {
-    0%, 100% { opacity: 1; box-shadow: 0 0 10px currentColor; }
-    50% { opacity: 0.6; box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
   }
   @keyframes fadeIn {
     from { opacity: 0; }
@@ -259,9 +226,7 @@
     transition: all 0.3s ease;
     font-family: inherit;
   }
-  .music-icon-btn:hover {
-    transform: scale(1.1);
-  }
+  .music-icon-btn:hover { transform: scale(1.1); }
   .music-icon-btn.playing {
     background: linear-gradient(45deg, #2e7d32, #1b5e20);
     animation: ripple 2s ease infinite, spin 4s linear infinite;
@@ -335,16 +300,53 @@
 
   <div class="tree-container">
     <div class="tree">
-      <div class="star-top">★</div>
-      <div class="tree-layer"></div>
-      <div class="tree-layer"></div>
-      <div class="tree-layer"></div>
-      <div class="trunk"></div>
-      <div class="ornament"></div>
-      <div class="ornament"></div>
-      <div class="ornament"></div>
-      <div class="ornament"></div>
-      <div class="ornament"></div>
+      <svg viewBox="0 0 240 340" aria-label="Pohon Natal">
+        <defs>
+          <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#66c973"/>
+            <stop offset="1" stop-color="#2f8f47"/>
+          </linearGradient>
+          <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#57bd66"/>
+            <stop offset="1" stop-color="#27803e"/>
+          </linearGradient>
+          <linearGradient id="gBot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#49b059"/>
+            <stop offset="1" stop-color="#1f6b33"/>
+          </linearGradient>
+          <linearGradient id="gTrunk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8a5a2b"/>
+            <stop offset="1" stop-color="#5d3a1a"/>
+          </linearGradient>
+          <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff3b0"/>
+            <stop offset="1" stop-color="#ffb300"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Batang -->
+        <rect class="layer" x="104" y="280" width="32" height="50" rx="10" fill="url(#gTrunk)"/>
+
+        <!-- 3 susunan daun: gradasi + sudut membulat -->
+        <path class="layer" d="M120 150 L205 285 L35 285 Z"
+              fill="url(#gBot)" stroke="url(#gBot)" stroke-width="16" stroke-linejoin="round"/>
+        <path class="layer" d="M120 80 L190 205 L50 205 Z"
+              fill="url(#gMid)" stroke="url(#gMid)" stroke-width="14" stroke-linejoin="round"/>
+        <path class="layer" d="M120 25 L172 120 L68 120 Z"
+              fill="url(#gTop)" stroke="url(#gTop)" stroke-width="12" stroke-linejoin="round"/>
+
+        <!-- Lampu hias -->
+        <circle class="orn" cx="101" cy="96"  r="8" fill="#ff5a5a" style="filter:drop-shadow(0 0 8px #ff5a5a)"/>
+        <circle class="orn" cx="151" cy="163" r="8" fill="#ffd700" style="filter:drop-shadow(0 0 8px #ffd700); animation-delay:.3s"/>
+        <circle class="orn" cx="120" cy="186" r="8" fill="#ffd700" style="filter:drop-shadow(0 0 8px #ffd700); animation-delay:.6s"/>
+        <circle class="orn" cx="93"  cy="192" r="8" fill="#4fc3f7" style="filter:drop-shadow(0 0 8px #4fc3f7); animation-delay:.9s"/>
+        <circle class="orn" cx="152" cy="248" r="8" fill="#ff5a5a" style="filter:drop-shadow(0 0 8px #ff5a5a); animation-delay:1.2s"/>
+
+        <!-- ⭐ Bintang PALING DEPAN (digambar terakhir) -->
+        <path class="star"
+              d="M120 8 L126.5 25.1 L144.7 26 L130.5 37.4 L135.3 55 L120 45 L104.7 55 L109.5 37.4 L95.3 26 L113.5 25.1 Z"
+              fill="url(#gStar)" stroke="url(#gStar)" stroke-width="6" stroke-linejoin="round"/>
+      </svg>
     </div>
   </div>
 
@@ -364,9 +366,7 @@
 
 <!-- ===== TOMBOL MUSIK FLOATING ===== -->
 <div class="music-float-btn">
-  <button class="music-icon-btn muted" id="musicBtn" aria-label="Toggle Musik">
-    🔇
-  </button>
+  <button class="music-icon-btn muted" id="musicBtn" aria-label="Toggle Musik">🔇</button>
   <div class="music-label off" id="musicLabel">MUSIK OFF</div>
 </div>
 
@@ -421,7 +421,6 @@
   function playMelody() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    
     const tempo = 0.35;
     let time = audioCtx.currentTime + 0.1;
     melody.forEach(([freq, beats]) => {
@@ -430,19 +429,14 @@
       time += dur;
     });
     const totalDuration = melody.reduce((sum, [, b]) => sum + b * tempo, 0);
-    const t = setTimeout(() => {
-      if (isPlaying) playMelody();
-    }, totalDuration * 1000 + 500);
+    const t = setTimeout(() => { if (isPlaying) playMelody(); }, totalDuration * 1000 + 500);
     timeouts.push(t);
   }
 
   function stopMelody() {
     timeouts.forEach(clearTimeout);
     timeouts = [];
-    if (audioCtx) {
-      audioCtx.close();
-      audioCtx = null;
-    }
+    if (audioCtx) { audioCtx.close(); audioCtx = null; }
   }
 
   // ===== Update UI Tombol =====
@@ -467,17 +461,8 @@
     }
   }
 
-  function startMusic() {
-    isPlaying = true;
-    updateMusicUI();
-    playMelody();
-  }
-
-  function stopMusic() {
-    isPlaying = false;
-    updateMusicUI();
-    stopMelody();
-  }
+  function startMusic() { isPlaying = true; updateMusicUI(); playMelody(); }
+  function stopMusic()  { isPlaying = false; updateMusicUI(); stopMelody(); }
 
   // ===== Splash Screen Handler =====
   const splash = document.getElementById('splash');
@@ -486,22 +471,13 @@
   enterBtn.addEventListener('click', () => {
     userStarted = true;
     splash.classList.add('hidden');
-    // Langsung putar musik otomatis
     startMusic();
   });
 
   // ===== Tombol On/Off Musik =====
   btn.addEventListener('click', () => {
-    if (!userStarted) {
-      // Jika user belum masuk, tutup splash dulu
-      userStarted = true;
-      splash.classList.add('hidden');
-    }
-    if (isPlaying) {
-      stopMusic();
-    } else {
-      startMusic();
-    }
+    if (!userStarted) { userStarted = true; splash.classList.add('hidden'); }
+    isPlaying ? stopMusic() : startMusic();
   });
 </script>
 
